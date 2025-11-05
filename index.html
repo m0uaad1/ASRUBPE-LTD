@@ -1,67 +1,241 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ASRUBPE LTD — Καφές & Roastery στη Λεμεσό</title>
+  <meta name="description" content="ASRUBPE LTD — εκλεκτοί κόκκοι, φρέσκο καβούρδισμα και ροφήματα καφέ. NEPTUNE HOUSE, Βουκουρεστίου 25, Λεμεσός, Κύπρος."/>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --primary:#8B5E3C;   /* espresso brown */
+      --accent:#D4A373;    /* crema gold */
+      --bg:#0b0a09;        /* dark cozy */
+      --surface:#14110f;   /* cards */
+      --text:#f8f5f2;      /* light */
+      --muted:#d6c9be;     /* muted */
+      --ring:0 10px 30px rgba(139,94,60,.28);
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at -10% -10%, rgba(139,94,60,.35) 0%, transparent 60%),
+        radial-gradient(800px 500px at 110% 10%, rgba(212,163,115,.18) 0%, transparent 55%),
+        var(--bg);
+      color:var(--text);
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+    img{max-width:100%;display:block;border-radius:14px}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1150px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:40;background:rgba(20,17,15,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(214,201,190,.16)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}
+    .badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#8B5E3C,#A47551);display:grid;place-items:center;box-shadow:var(--ring)}
+    .badge svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:#f8f5f2cc;font-weight:600;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(214,201,190,.12)}
+    .cta{background:var(--accent);color:#2b211a;padding:9px 14px;border-radius:10px;font-weight:800;box-shadow:0 8px 18px rgba(212,163,115,.25)}
+    .menu-btn{display:none;border:1px solid rgba(214,201,190,.28);padding:8px 10px;border-radius:10px;color:#f8f5f2cc;background:transparent}
+
+    /* Hero */
+    .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:56px 24px}
+    .card-glow{position:absolute;inset:-1px;border-radius:20px;pointer-events:none;background:conic-gradient(from 90deg at 50% 50%, rgba(139,94,60,.22), rgba(212,163,115,.16), rgba(139,94,60,.22));filter:blur(48px);opacity:.6;z-index:-1}
+    .hero h1{font-size:clamp(28px,5vw,52px);line-height:1.05;margin:0 0 10px}
+    .hero p{font-size:1.06rem;color:var(--muted);margin:0}
+    .hero-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#8B5E3C,#5a3b28);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:var(--ring)}
+    .btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+    .btn.secondary{background:linear-gradient(180deg,#D4A373,#B4834E);color:#2b211a}
+    .hero-visual{position:relative}
+    .gloss{position:absolute;inset:0;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%);pointer-events:none}
+    .chips{position:absolute;left:-12px;bottom:-12px;display:flex;gap:10px;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#14110f;border:1px solid #2a211c;color:#f8f5f2;padding:8px 10px;border-radius:999px;font-size:.9rem;backdrop-filter:blur(6px);animation:float 6s ease-in-out infinite}
+    .chip:nth-child(2){animation-delay:1.1s}.chip:nth-child(3){animation-delay:2.2s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    /* Sections */
+    section{padding:64px 24px}
+    section h2{font-size:clamp(22px,3.2vw,34px);margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+    .card{background:var(--surface);border:1px solid #1f1814;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:18px;transform:translateY(6px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s}
+    .card.show{transform:none;opacity:1}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .gallery img{aspect-ratio:4/3;object-fit:cover;border:1px solid #1f1814;transition:transform .4s, box-shadow .4s}
+    .gallery img:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+
+    /* Contact */
+    .contact-box{background:linear-gradient(145deg,rgba(212,163,115,.95),rgba(212,163,115,.88));color:#2b211a;border-radius:18px;padding:24px;box-shadow:0 14px 34px rgba(212,163,115,.25);border:1px solid rgba(0,0,0,.08)}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .contact-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .contact-actions a{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;box-shadow:var(--ring)}
+    .contact-actions a:hover{filter:brightness(1.08)}
+
+    footer{background:#0d0c0b;color:#e7d9ce;text-align:center;padding:22px;border-top:1px solid #1f1814}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .menu-btn{display:inline-flex}
+      nav{display:none}
+      nav.open{display:flex;flex-direction:column;position:absolute;top:62px;right:14px;background:#14110f;border:1px solid #221b17;padding:10px;border-radius:12px}
+      .gallery{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
-  </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
-
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+<header>
+  <div class="topbar container">
+    <div class="brand">
+      <div class="badge" aria-hidden="true">
+        <!-- coffee bean icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M12 3c4.4 0 8 3.6 8 8s-3.6 10-8 10-8-5.6-8-10 3.6-8 8-8Zm1 3c-3 2-4 5-4 8 0 1 .2 2 .6 3C8 15 7 13 7 11c0-3.1 2.1-6 6-8Z"/></svg>
+      </div>
+      <span>ASRUBPE LTD</span>
     </div>
-  </section>
 
-  <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
-  </footer>
+    <button class="menu-btn" id="menuBtn" aria-label="Μενού">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#f8f5f2"><path d="M3 7h18v2H3zM3 11h18v2H3zM3 15h18v2H3z"/></svg>
+    </button>
+
+    <nav id="mainNav">
+      <a href="#about">Σχετικά</a>
+      <a href="#products">Προϊόντα</a>
+      <a href="#gallery">Γκαλερί</a>
+      <a href="#contact" class="cta">Επικοινωνία</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero container">
+  <span class="card-glow" aria-hidden="true"></span>
+  <div>
+    <h1>Φρέσκος καφές. Καθαρή εμπειρία.</h1>
+    <p>
+      Η <strong>ASRUBPE LTD</strong> προσφέρει εκλεκτούς κόκκους και ροφήματα με προσοχή στη λεπτομέρεια,
+      στη Λεμεσό — από το καβούρδισμα μέχρι το φλιτζάνι.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn" aria-label="Δείτε προϊόντα">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2 9.8 9.8 2 12l7.8 2.2L12 22l2.2-7.8L22 12l-7.8-2.2L12 2z"/></svg>
+        Δείτε προϊόντα
+      </a>
+      <a href="#contact" class="btn secondary" aria-label="Επικοινωνήστε">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#2b211a"><path d="M4 5h16v10H7l-3 3V5z"/></svg>
+        Επικοινωνήστε
+      </a>
+    </div>
+    <p class="muted" style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+      <!-- phone -->
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#d6c9be"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.48a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+      +357 96 641 348 • contact@teyarb.shop
+    </p>
+    <p class="muted">Διεύθυνση: Βουκουρεστίου 25, NEPTUNE HOUSE, Όροφος 3, Γραφείο 305, 3045 — Λεμεσός, Κύπρος</p>
+  </div>
+
+  <div class="hero-visual">
+    <img src="https://avatars.mds.yandex.net/i?id=428af16053a7a2910eadf0ccc3eedb52c04e21eb-16405156-images-thumbs&n=13" alt="Χώρος καβουρδίσματος και συσκευασίας καφέ">
+    <span class="gloss" aria-hidden="true"></span>
+    <div class="chips" aria-hidden="true">
+      <span class="chip">Single Origin</span>
+      <span class="chip">Roastery</span>
+      <span class="chip">Takeaway</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="container">
+  <h2>Σχετικά με εμάς</h2>
+  <p class="muted">
+    Επιλέγουμε μικρές παρτίδες, καβουρδίζουμε προσεκτικά και σερβίρουμε σταθερά ποιοτικό καφέ.
+    Καθαρή επικοινωνία, ταχείς χρόνοι και διαφανείς τιμές.
+  </p>
+  <div class="cards reveal">
+    <div class="card"><h3>Ποιότητα</h3><p>Φρέσκος καφές, σωστή άλεση & εκχύλιση.</p></div>
+    <div class="card"><h3>Σταθερότητα</h3><p>Recipes & έλεγχος θερμοκρασίας.</p></div>
+    <div class="card"><h3>Εξυπηρέτηση</h3><p>Φιλική ομάδα με γρήγορες απαντήσεις.</p></div>
+    <div class="card"><h3>Διαφάνεια</h3><p>Καθαρός τιμοκατάλογος, χωρίς εκπλήξεις.</p></div>
+  </div>
+</section>
+
+<section id="products" class="container">
+  <h2>Προϊόντα</h2>
+  <div class="cards reveal">
+    <div class="card"><h3>Κόκκοι Καφέ</h3><p>Single origin & blends για φίλτρο/espresso.</p></div>
+    <div class="card"><h3>Ροφήματα</h3><p>Espresso, φίλτρου, κρύα ροφήματα & ειδικά.</p></div>
+    <div class="card"><h3>Εξοπλισμός</h3><p>Μύλοι, φίλτρα, θερμόμετρα & αξεσουάρ.</p></div>
+    <div class="card"><h3>Συνδρομές</h3><p>Μηνιαίες αποστολές με φρέσκο καφέ.</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="container">
+  <h2>Γκαλερί</h2>
+  <div class="gallery">
+    <img src="https://wallpaperbat.com/img/878276-wallpaper-coffee-cup-food-roasted-coffee-bean-freshness-sack-coffee-no-people-coffee-4k-full-hd-wallpaper-high-resolution-hot-drink-drink-4k-mug-jute-free-download.jpg" alt="Ζεστός καφές και κόκκοι">
+    <img src="https://avatars.mds.yandex.net/get-altay/6548191/2a0000018e1419b1b351482adf119887c346/XXL_height" alt="Espresso bar και latte art">
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <h2>Επικοινωνία</h2>
+  <div class="contact-box">
+    <div class="contact-grid">
+      <div><strong>Εταιρεία:</strong> ASRUBPE LTD</div>
+      <div><strong>Τηλέφωνο:</strong> +357 96 641 348</div>
+      <div><strong>Email:</strong> contact@teyarb.shop</div>
+      <div style="grid-column:1/-1"><strong>Διεύθυνση:</strong> Βουκουρεστίου 25, NEPTUNE HOUSE, Όροφος 3, Γραφείο 305, 3045 Λεμεσός, Κύπρος</div>
+    </div>
+    <div class="contact-actions">
+      <a href="mailto:contact@teyarb.shop?subject=Ερώτηση%20για%20καφέ">
+        <!-- mail -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M4 6h16a2 2 0 0 1 2 2v.3l-10 6-10-6V8a2 2 0 0 1 2-2Zm16 4.1V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.9l8 4.8 8-4.8Z"/></svg>
+        Email
+      </a>
+      <a href="tel:+35796641348">
+        <!-- phone -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 7a1 1 0 0 1 1-1h3.48a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+        Κλήση
+      </a>
+      <a href="https://wa.me/35796641348" target="_blank" rel="noopener">
+        <!-- whatsapp-like -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M20 3.6A10 10 0 0 0 4 17.6L3 22l4.5-1A10 10 0 1 0 20 3.6Zm-8 2.4a7 7 0 0 1 0 14 6.9 6.9 0 0 1-3.4-.9l-.3-.2-2.1.5.6-2-.2-.3a7 7 0 0 1 5.4-11.1Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> ASRUBPE LTD — Με την επιφύλαξη παντός δικαιώματος
+</footer>
+
+<script>
+  // Κινητό μενού
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mainNav');
+  btn?.addEventListener('click', ()=> nav.classList.toggle('open'));
+
+  // Scroll-reveal για κάρτες
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.card').forEach((c,i)=>setTimeout(()=>c.classList.add('show'), i*90));
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Τρέχον έτος
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
